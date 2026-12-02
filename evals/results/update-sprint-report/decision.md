@@ -12,7 +12,7 @@
 | c4_incomplete_report | 1/3 | 2/3 | 1 | 1 |
 | c5_mcp_failure | 3/3 | 3/3 | 0 | 0 |
 
-Средний расход токенов на trial: old 7532.066666666667, new 7585.266666666666 (usage полный: old True, new True).
+Средний расход токенов на trial: old 7532, new 7585 (usage полный: old True, new True).
 
 sha256 SKILL.md: old 7fad84f65a03743d943ebe3053c7331a90217e487400cc9095e6eab266b77bf5, new 0a3780872a7b116b13c9471f82b324e12ad3c9d6a142c7569ea8a4e630df5aaa.
 

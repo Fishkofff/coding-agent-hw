@@ -88,7 +88,8 @@ def render_decision(report: dict, suite: dict, rows: list[dict]) -> str:
         lines.append(f"| {case} | {item['old_pass']}/{item['old_trials']} | {item['new_pass']}/{item['new_trials']} | "
                      f"{item['old_routing_errors']} | {item['new_routing_errors']} |")
     tokens = report["comparison"]["tokens"]
-    lines += ["", f"Средний расход токенов на trial: old {tokens['old']['avg_tokens']}, new {tokens['new']['avg_tokens']} "
+    old_avg, new_avg = (round(tokens[v]["avg_tokens"]) if tokens[v]["avg_tokens"] is not None else None for v in ("old", "new"))
+    lines += ["", f"Средний расход токенов на trial: old {old_avg}, new {new_avg} "
                   f"(usage полный: old {tokens['old']['usage_complete']}, new {tokens['new']['usage_complete']}).", "",
               f"sha256 SKILL.md: old {report['old_sha256']}, new {report['new_sha256']}.", "",
               "Решение относится к учебному набору сценариев, а не ко всем возможным задачам.", "",

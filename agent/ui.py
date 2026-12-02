@@ -75,7 +75,13 @@ class Controller:
     def session_title(self, session: dict) -> str:
         for message in session.get("history") or []:
             if message.get("role") == "user":
-                return message["content"].split("\n")[0].replace("Task from the user:", "").strip()[:60]
+                text = message["content"].replace("Task from the user:", "").strip()
+                return text.split("\n")[0][:60]
+        if session.get("runs"):
+            try:
+                return self.store().load(session["runs"][0])["task"].split("\n")[0][:60]
+            except (RunNotFound, OSError, ValueError):
+                pass
         return "(новая сессия)"
 
     def new_session(self, skills: bool) -> dict:

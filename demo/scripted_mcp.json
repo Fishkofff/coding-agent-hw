@@ -1,0 +1,10 @@
+{
+ "description": "Детерминированные ответы для шага MCP в scripts/demo.py: разрешённый и запрещённый MCP-инструмент.",
+ "steps": [
+  {"tool_calls": [
+   {"id": "m1", "name": "mcp__tracker__list_tasks", "arguments": {"status": "in_progress"}},
+   {"id": "m2", "name": "mcp__tracker__update_task_status", "arguments": {"id": "T1", "status": "closed"}}
+  ]},
+  {"content": "В работе T3 и T6. Закрыть T1 нельзя: инструмент запрещён policy."}
+ ]
+}
