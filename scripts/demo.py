@@ -147,6 +147,8 @@ class Demo:
                                                "input_tokens", "output_tokens", "skill_activations", "mcp_calls", "error", "events")},
                          ensure_ascii=False, indent=1))
         print()
+        print(f"{CYAN}Перепроверка без LLM и ключа: проверки заново на сохранённых файлах, статистика заново из журналов.{END}\n")
+        self.run(f"{sys.executable} -m agent eval recheck evals/results/final | tail -4")
         if self.live:
             print(f"{CYAN}Живой повтор сценария c1 на настоящей модели: A и B по одному trial.{END}\n")
             self.run(f"{sys.executable} -m agent eval run evals/suite.json --out /tmp/agent-demo-live-c1 --only c1_open_tasks_mcp --trials 1")
