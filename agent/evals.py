@@ -10,7 +10,7 @@ from pathlib import Path
 from agent import usage
 from agent.report import Reporter
 from agent.runtime import AgentRuntime
-from agent.stats import run_usage, tool_key
+from agent.stats import compute, run_usage, tool_key
 from agent.util import atomic_write_json, now_iso
 
 REPO = Path(__file__).resolve().parents[1]
@@ -148,6 +148,7 @@ def run_trial(suite: dict, case: dict, version: str, trial: int, out: Path, mode
     events = [json.loads(line) for line in events_path.read_text(encoding="utf-8").splitlines() if line.strip()]
     check = run_check(suite, case, root, answer_path)
     atomic_write_json(root / "check.json", check)
+    atomic_write_json(root / "stats.json", compute(events))
     metrics = trial_metrics(events)
     route = routing(case, metrics["loaded"], suite["versions"][version]["skills"])
     required = case.get("required_tools", [])

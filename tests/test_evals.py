@@ -38,6 +38,10 @@ class EvalRunnerTest(unittest.TestCase):
         self.assertEqual(by_key[("c5_mcp_failure", "B")]["mcp_calls"], 1)
         for row in rows:
             self.assertTrue((self.out / row["events"]).exists())
+            trial = self.out / "trials" / row["case_id"] / f"{row['version']}{row['trial']}"
+            self.assertTrue((trial / "check.json").exists())
+            stats = json.loads((trial / "stats.json").read_text(encoding="utf-8"))
+            self.assertEqual(sum(stats["mcp_calls"].values()), row["mcp_calls"])
             self.assertEqual(set(row) >= {"case_id", "version", "trial", "run_id", "outcome_pass", "routing_pass_or_na",
                                           "input_tokens", "output_tokens", "skill_activations", "mcp_calls", "error"},
                              True)

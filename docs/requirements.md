@@ -39,6 +39,7 @@
 | Обязательный eval: 3 сценария (по скиллу + без скилла), A/B × 3 trials | 5 сценариев, 30 trials на `openai/gpt-4.1-mini` | `evals/results/final/` (30 строк, журналы всех trials); демо [5] |
 | Гипотеза и критерии записаны до запусков | `evals/suite.json → hypothesis, criteria` | коммит `dfafaec` (код и гипотеза) раньше `dfc91cd` (результаты) |
 | Модель, режим, зависимости, конфигурации A/B зафиксированы | README «Результаты экспериментов», `evals/suite.json`, поле `model` в каждой строке | `results.jsonl` |
+| Для каждого trial сохранены результат проверки, журнал событий и статистика | `trials/<case>/<A|B><n>/check.json`, `runs/<run_id>/events.jsonl`, `stats.json` | 60 trials; `test_all_cases_both_versions_checks_and_summary` |
 | Каждый trial — новая сессия, исходное состояние, одинаковые подтверждения | `prepare_trial()` пересоздаёт папку; новый `session_id`/`run_id`; `on_confirmation: deny` | `test_resume_does_not_duplicate_and_redoes_unfinished_trial` |
 | Проверка результата программная, отдельно от выбора скилла; агент не видит проверку и эталон | `evals/checks/*.py`, эталоны вне workspace; routing и tools считаются по журналу | `test_agent_cannot_see_checker_or_expected_data` |
 | Строка на trial: case_id, A/B, trial, run_id, outcome_pass, routing_pass_or_na, tokens, skill_activations, mcp_calls, error | `results.jsonl` | `evals/results/final/results.jsonl`; демо [5] |
@@ -108,6 +109,7 @@
 
 | Требование | Реализация | Доказательство |
 |---|---|---|
+| Связанный маршрут: подключение скилла и MCP, задача и уточнение, события и расходы, доктор, отчёт eval | маршрут из 6 пунктов печатается в демо [11]; запускать с `--live` (без него UI отвечает записанными ответами) | демо [11] |
 | UI поверх того же runtime, что CLI | `agent/ui.py` вызывает `AgentRuntime`, `Market`, `run_suite`, `diagnose` | код; демо [11] |
 | Диалог, история, открытие сохранённых сессий | вкладка «Диалог» | `test_dialog_with_confirmation_events_stats_and_doctor`; `ui-dialog-events.png` |
 | События по мере работы | поток `/api/sessions/<id>/events?after=N` | тот же тест; скриншот |
