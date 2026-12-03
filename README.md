@@ -17,6 +17,27 @@ tool calls, а runtime проверяет схему, policy, режим и бю
 | 9 | кандидат обновления → eval old/new (30 запусков) → автоматическое решение → откат | `agent/update_check.py` |
 | 10 | локальный веб-интерфейс поверх того же runtime: диалог, события, подтверждения, настройки, маркет, доктор, evals | `agent/ui.py`, `agent/ui_static/index.html` |
 
+## Для проверяющего: без ключа и без LLM
+
+```bash
+python3 -m unittest discover -s tests -t .                 # 123 детерминированных теста
+python3 -m agent eval recheck evals/results/final           # заново прогнать проверки на всех 30 сохранённых trials A/B
+python3 -m agent eval recheck evals/results/update-sprint-report   # то же для 30 trials проверки обновления
+```
+
+`eval recheck` для каждого trial запускает программную проверку на сохранённых файлах (`workspace`, `final_answer.txt`),
+заново считает по журналу событий токены, загрузки скиллов, MCP-вызовы, число вызовов и routing и сверяет с
+`results.jsonl`. Результат сейчас: 30/30 и 30/30, расхождений нет. Статистику отдельной сессии trial можно сверить с её
+событиями: `python3 -m agent stats <session_id> --policy evals/results/final/trials/<case>/<trial>/policy.json`.
+
+С модельным доступом (`.env`, см. ниже):
+* **продолжить диалог** — новый: `python3 -m agent chat`; сохранённая живая сессия:
+  `mkdir -p .agent_runs/sessions && cp -r evals/sessions/s-20261127-213152-824418 .agent_runs/sessions/ &&
+  python3 -m agent chat --session s-20261127-213152-824418`;
+* **добавить скилл** — положить папку с `SKILL.md` в `skills/`, он появится в следующем run (`/skills` в chat);
+* **подключить совместимый MCP** — добавить сервер в `policy.json → mcp.servers` (пример ниже), agent loop не меняется;
+* **воспроизвести eval** — `python3 -m agent eval run evals/suite.json --out evals/results/my-run`.
+
 ## Как проверить за 10 минут
 
 * **Соответствие требованиям:** [`docs/requirements.md`](docs/requirements.md) — каждое требование задания → где реализовано → чем доказано (тест, артефакт, шаг демо).
@@ -28,7 +49,7 @@ python3 scripts/demo.py --live    # диалог, повтор eval c1 и UI н�
 python3 scripts/demo.py --from 7  # начать с шага 7; --only 9 — один шаг
 ```
 
-Шаги: [1] 122 теста · [2] скиллы: каталог, новая папка, битый SKILL.md · [3] диалог: задача → уточнение →
+Шаги: [1] 123 теста · [2] скиллы: каталог, новая папка, битый SKILL.md · [3] диалог: задача → уточнение →
 подтверждение и отказ · [4] журнал JSONL и статистика · [5] A/B на настоящей LLM · [6] eval одной командой и
 возобновление · [7] MCP: запрет, таймаут, события · [8] доктор на реальной сессии · [9] маркет v1 → v2, откат,
 выключенное автообновление, битый пакет · [10] проверка обновления через eval · [11] UI · [12] policy.
@@ -485,7 +506,7 @@ Usage полный (`complete`) во всех 30 trials, ошибок runtime, �
 python3 -m unittest discover -s tests -t . -v
 ```
 
-122 детерминированных теста без сети и LLM (модель заменена `ScriptedModel`). 64 из них — тесты ДЗ № 1 из `main`.
+123 детерминированных теста без сети и LLM (модель заменена `ScriptedModel`). 64 из них — тесты ДЗ № 1 из `main`.
 
 | Файл | Что доказывает |
 |---|---|

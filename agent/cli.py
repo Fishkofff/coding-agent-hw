@@ -279,6 +279,9 @@ def cmd_eval(args) -> int:
         (Path(args.out) / "summary.md").write_text(text, encoding="utf-8")
         print(text)
         return 0
+    if args.eval_command == "recheck":
+        from agent.evals import recheck
+        return 1 if recheck(args.suite, args.out) else 0
     only = set(args.only.split(",")) if args.only else None
     run_suite(args.suite, args.out, eval_model_factory(args), only=only, trials=args.trials)
     return 0
@@ -606,6 +609,10 @@ def build_parser() -> argparse.ArgumentParser:
     q.add_argument("--only", help="только эти сценарии через запятую")
     q.add_argument("--trials", type=int, help="число trials на версию (по умолчанию из набора)")
     q.add_argument("--scripted-dir", help="детерминированные ответы модели для тестов runner (не для настоящих trials)")
+    q.set_defaults(func=cmd_eval)
+    q = eval_sub.add_parser("recheck", help="без LLM и ключа: заново прогнать проверки на сохранённых trials и сверить таблицу с журналами событий")
+    q.add_argument("out", help="папка результатов, напр. evals/results/final")
+    q.add_argument("--suite", default="evals/suite.json")
     q.set_defaults(func=cmd_eval)
     q = eval_sub.add_parser("summary", help="пересобрать summary.md по results.jsonl")
     q.add_argument("out")

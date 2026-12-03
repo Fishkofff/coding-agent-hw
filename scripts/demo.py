@@ -63,8 +63,8 @@ class Demo:
         return "" if self.live else f" --scripted {scripted}"
 
     def step_tests(self):
-        self.header(1, "Все уровни", "122 детерминированных теста runtime",
-                    "механика всех уровней проверена автоматически, без сети и LLM; 64 теста — ДЗ1, 58 — ДЗ2")
+        self.header(1, "Все уровни", "123 детерминированных теста runtime",
+                    "механика всех уровней проверена автоматически, без сети и LLM; 64 теста — ДЗ1, 59 — ДЗ2")
         self.run(f"{sys.executable} -m unittest discover -s tests -t . 2>&1 | tail -4")
 
     def step_skills(self):

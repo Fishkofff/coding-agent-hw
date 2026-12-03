@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 from agent.cli import eval_model_factory
-from agent.evals import read_rows, run_suite
+from agent.evals import read_rows, recheck, run_suite
 from tests.helpers import ROOT
 
 SUITE = ROOT / "evals" / "suite.json"
@@ -56,6 +56,16 @@ class EvalRunnerTest(unittest.TestCase):
         self.assertEqual(rows[:2], first)
         self.assertFalse((unfinished / "garbage.txt").exists())
         self.assertTrue(any("already saved: 2" in line for line in self.log))
+
+    def test_recheck_confirms_saved_results_and_detects_tampering(self):
+        self.run_suite(only={"c1_open_tasks_mcp"})
+        self.assertEqual(recheck(SUITE, self.out, log=lambda _line: None), [])
+        rows = read_rows(self.out)
+        rows[0]["outcome_pass"] = not rows[0]["outcome_pass"]
+        rows[1]["mcp_calls"] = 7
+        (self.out / "results.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+        problems = recheck(SUITE, self.out, log=lambda _line: None)
+        self.assertEqual({(p["version"], tuple(p["diff"])) for p in problems}, {("A", ("outcome_pass",)), ("B", ("mcp_calls",))})
 
     def test_agent_cannot_see_checker_or_expected_data(self):
         self.run_suite(only={"c2_sprint_report"})

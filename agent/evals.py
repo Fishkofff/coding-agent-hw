@@ -263,3 +263,40 @@ def render_summary(suite: dict, rows: list[dict]) -> str:
             lines.append(f"- {r['case_id']} {r['version']}{r['trial']}: outcome: {r['outcome_reason']}; "
                          f"routing: {r['routing_reason']}")
     return "\n".join(lines) + "\n"
+
+
+def recheck(suite_file, out, log=print) -> list[dict]:
+    suite = load_suite(suite_file)
+    out = Path(out).resolve()
+    cases = {c["id"]: c for c in suite["cases"]}
+    problems = []
+    rows = read_rows(out)
+    for row in rows:
+        case = cases[row["case_id"]]
+        root = out / "trials" / row["case_id"] / f"{row['version']}{row['trial']}"
+        check = run_check(suite, case, root, root / "final_answer.txt")
+        events_path = out / row["events"]
+        events = [json.loads(line) for line in events_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        metrics = trial_metrics(events)
+        totals = metrics["usage"]
+        known = usage.completeness(totals) != "unknown"
+        route = routing(case, metrics["loaded"], row["version"] != "A")
+        fresh = {
+            "outcome_pass": bool(check.get("pass")),
+            "routing_pass_or_na": route["pass"],
+            "skill_activations": metrics["loaded"],
+            "mcp_calls": len(metrics["mcp"]),
+            "tool_calls": len(metrics["calls"]),
+            "input_tokens": totals["input_tokens"] if known else None,
+            "output_tokens": totals["output_tokens"] if known else None,
+        }
+        diff = {key: {"saved": row[key], "recomputed": value} for key, value in fresh.items() if row[key] != value}
+        mark = "ok" if not diff else "РАСХОЖДЕНИЕ"
+        log(f"  {row['case_id']} {row['version']}{row['trial']}: outcome={fresh['outcome_pass']} "
+            f"routing={fresh['routing_pass_or_na']} tokens={fresh['input_tokens']}/{fresh['output_tokens']} "
+            f"skills={fresh['skill_activations'] or '-'} mcp={fresh['mcp_calls']} — {mark}")
+        if diff:
+            problems.append({"case_id": row["case_id"], "version": row["version"], "trial": row["trial"], "diff": diff})
+            log(f"      {json.dumps(diff, ensure_ascii=False)}")
+    log(f"Перепроверено trials: {len(rows)}; расхождений: {len(problems)}")
+    return problems

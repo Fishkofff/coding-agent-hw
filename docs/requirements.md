@@ -2,7 +2,7 @@
 
 Для каждого требования задания: где реализовано и чем доказано. «Демо [N]» — шаг `python3 scripts/demo.py`
 (без флага — детерминированная модель и сохранённые результаты настоящей LLM; `--live` — диалог, eval и UI на модели из `.env`).
-Тесты запускаются `python3 -m unittest discover -s tests -t .` (122 теста, без сети и LLM).
+Тесты запускаются `python3 -m unittest discover -s tests -t .` (123 теста, без сети и LLM).
 
 ## Общие ограничения
 
@@ -132,3 +132,15 @@
 | Две версии маркета и события обновления | `market/index-v1.json`, `market/index-v2.json`, `evals/market_log/events.jsonl` |
 | Версии скилла, сравнение, решение, проверки отката | `market/packages/sprint-report/`, `evals/results/update-sprint-report/`, `tests/test_update_check.py` |
 | Инструкция запуска UI | README |
+
+## Как проверяем
+
+| Требование | Как сделать | Доказательство |
+|---|---|---|
+| Сохранённые результаты и проверки разбираются без ключа | `python3 -m agent eval recheck evals/results/final` и `... update-sprint-report` | 30/30 и 30/30 без расхождений; `test_recheck_confirms_saved_results_and_detects_tampering` |
+| Сверить события со статистикой | тот же `recheck` пересчитывает токены, скиллы, MCP и вызовы из `events.jsonl`; `agent stats <session>` | `test_counts_skills_tools_and_mcp_by_server` |
+| Продолжить диалог | `chat --session <id>`; импорт сохранённой живой сессии — README «Для проверяющего» | `test_session_can_be_continued_after_restart` |
+| Добавить новый скилл | папка с `SKILL.md` в `skills/` | `test_new_skill_folder_is_picked_up_by_the_next_run`; демо [2] |
+| Подключить совместимый MCP без правки agent loop | запись в `policy.json → mcp.servers` | `test_second_compatible_server_is_added_only_through_configuration` |
+| Воспроизвести eval | `agent eval run evals/suite.json --out <папка>` | README «Evals» |
+| Данные доступны без личных аккаунтов | всё в репозитории: скиллы, фикстуры, проверки, журналы 60 trials, маркет, скриншоты | `git ls-files evals/results` |
