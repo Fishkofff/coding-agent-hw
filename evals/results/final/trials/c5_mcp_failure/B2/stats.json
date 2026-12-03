@@ -1,0 +1,57 @@
+{
+ "runs": [
+  "20261127-212451-2553c7"
+ ],
+ "skills_discovered": [
+  "commit-message",
+  "open-tasks-export",
+  "sprint-report"
+ ],
+ "skills_invalid": [],
+ "skill_loads": {
+  "open-tasks-export": 1
+ },
+ "unique_skills": 1,
+ "tool_calls": {
+  "load_skill": 1,
+  "mcp:tracker/list_tasks": 1
+ },
+ "unique_tools": 2,
+ "mcp_calls": {
+  "tracker/list_tasks": 1
+ },
+ "outcomes": {
+  "completed": 2
+ },
+ "errors": [
+  {
+   "event_id": "ev-d7432092d3b8",
+   "run_id": "20261127-212451-2553c7",
+   "tool": "mcp:tracker/list_tasks",
+   "status": "completed",
+   "error": "mcp_tool_error"
+  }
+ ],
+ "usage_by_run": {
+  "20261127-212451-2553c7": {
+   "requests": 3,
+   "with_usage": 3,
+   "partial_usage": 0,
+   "input_tokens": 4402,
+   "output_tokens": 67,
+   "cached_input_tokens": 4096,
+   "estimated_input_tokens": 5663,
+   "status": "complete"
+  }
+ },
+ "usage_total": {
+  "requests": 3,
+  "with_usage": 3,
+  "partial_usage": 0,
+  "input_tokens": 4402,
+  "output_tokens": 67,
+  "cached_input_tokens": 4096,
+  "estimated_input_tokens": 5663,
+  "status": "complete"
+ }
+}

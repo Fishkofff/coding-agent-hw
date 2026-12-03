@@ -1,0 +1,43 @@
+{
+ "runs": [
+  "20261127-212327-dcfed0"
+ ],
+ "skills_discovered": null,
+ "skills_invalid": [],
+ "skill_loads": {},
+ "unique_skills": 0,
+ "tool_calls": {
+  "list_files": 1,
+  "read_file": 2,
+  "write_file": 1,
+  "Bash": 1
+ },
+ "unique_tools": 4,
+ "mcp_calls": {},
+ "outcomes": {
+  "completed": 5
+ },
+ "errors": [],
+ "usage_by_run": {
+  "20261127-212327-dcfed0": {
+   "requests": 5,
+   "with_usage": 5,
+   "partial_usage": 0,
+   "input_tokens": 5807,
+   "output_tokens": 249,
+   "cached_input_tokens": 1152,
+   "estimated_input_tokens": 7884,
+   "status": "complete"
+  }
+ },
+ "usage_total": {
+  "requests": 5,
+  "with_usage": 5,
+  "partial_usage": 0,
+  "input_tokens": 5807,
+  "output_tokens": 249,
+  "cached_input_tokens": 1152,
+  "estimated_input_tokens": 7884,
+  "status": "complete"
+ }
+}

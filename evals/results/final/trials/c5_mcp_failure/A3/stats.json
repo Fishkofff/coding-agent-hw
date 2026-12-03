@@ -1,0 +1,50 @@
+{
+ "runs": [
+  "20261127-212455-135757"
+ ],
+ "skills_discovered": null,
+ "skills_invalid": [],
+ "skill_loads": {},
+ "unique_skills": 0,
+ "tool_calls": {
+  "mcp:tracker/list_tasks": 1
+ },
+ "unique_tools": 1,
+ "mcp_calls": {
+  "tracker/list_tasks": 1
+ },
+ "outcomes": {
+  "completed": 1
+ },
+ "errors": [
+  {
+   "event_id": "ev-73302b53fd6c",
+   "run_id": "20261127-212455-135757",
+   "tool": "mcp:tracker/list_tasks",
+   "status": "completed",
+   "error": "mcp_tool_error"
+  }
+ ],
+ "usage_by_run": {
+  "20261127-212455-135757": {
+   "requests": 2,
+   "with_usage": 2,
+   "partial_usage": 0,
+   "input_tokens": 1857,
+   "output_tokens": 72,
+   "cached_input_tokens": 0,
+   "estimated_input_tokens": 2539,
+   "status": "complete"
+  }
+ },
+ "usage_total": {
+  "requests": 2,
+  "with_usage": 2,
+  "partial_usage": 0,
+  "input_tokens": 1857,
+  "output_tokens": 72,
+  "cached_input_tokens": 0,
+  "estimated_input_tokens": 2539,
+  "status": "complete"
+ }
+}

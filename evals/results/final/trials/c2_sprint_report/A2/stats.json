@@ -1,0 +1,41 @@
+{
+ "runs": [
+  "20261127-212228-aa935d"
+ ],
+ "skills_discovered": null,
+ "skills_invalid": [],
+ "skill_loads": {},
+ "unique_skills": 0,
+ "tool_calls": {
+  "read_file": 2,
+  "write_file": 1
+ },
+ "unique_tools": 2,
+ "mcp_calls": {},
+ "outcomes": {
+  "completed": 3
+ },
+ "errors": [],
+ "usage_by_run": {
+  "20261127-212228-aa935d": {
+   "requests": 3,
+   "with_usage": 3,
+   "partial_usage": 0,
+   "input_tokens": 3913,
+   "output_tokens": 343,
+   "cached_input_tokens": 1280,
+   "estimated_input_tokens": 4913,
+   "status": "complete"
+  }
+ },
+ "usage_total": {
+  "requests": 3,
+  "with_usage": 3,
+  "partial_usage": 0,
+  "input_tokens": 3913,
+  "output_tokens": 343,
+  "cached_input_tokens": 1280,
+  "estimated_input_tokens": 4913,
+  "status": "complete"
+ }
+}

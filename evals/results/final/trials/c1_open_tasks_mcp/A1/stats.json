@@ -1,0 +1,43 @@
+{
+ "runs": [
+  "20261127-212144-51bab7"
+ ],
+ "skills_discovered": null,
+ "skills_invalid": [],
+ "skill_loads": {},
+ "unique_skills": 0,
+ "tool_calls": {
+  "mcp:tracker/list_tasks": 1,
+  "write_file": 1
+ },
+ "unique_tools": 2,
+ "mcp_calls": {
+  "tracker/list_tasks": 1
+ },
+ "outcomes": {
+  "completed": 2
+ },
+ "errors": [],
+ "usage_by_run": {
+  "20261127-212144-51bab7": {
+   "requests": 3,
+   "with_usage": 3,
+   "partial_usage": 0,
+   "input_tokens": 3381,
+   "output_tokens": 81,
+   "cached_input_tokens": 2304,
+   "estimated_input_tokens": 4378,
+   "status": "complete"
+  }
+ },
+ "usage_total": {
+  "requests": 3,
+  "with_usage": 3,
+  "partial_usage": 0,
+  "input_tokens": 3381,
+  "output_tokens": 81,
+  "cached_input_tokens": 2304,
+  "estimated_input_tokens": 4378,
+  "status": "complete"
+ }
+}

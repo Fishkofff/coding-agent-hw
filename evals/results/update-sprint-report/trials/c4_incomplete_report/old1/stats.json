@@ -1,0 +1,46 @@
+{
+ "runs": [
+  "20261127-212837-39dd09"
+ ],
+ "skills_discovered": [
+  "commit-message",
+  "open-tasks-export",
+  "sprint-report"
+ ],
+ "skills_invalid": [],
+ "skill_loads": {},
+ "unique_skills": 0,
+ "tool_calls": {
+  "list_files": 1,
+  "read_file": 2,
+  "write_file": 1
+ },
+ "unique_tools": 3,
+ "mcp_calls": {},
+ "outcomes": {
+  "completed": 4
+ },
+ "errors": [],
+ "usage_by_run": {
+  "20261127-212837-39dd09": {
+   "requests": 4,
+   "with_usage": 4,
+   "partial_usage": 0,
+   "input_tokens": 6478,
+   "output_tokens": 398,
+   "cached_input_tokens": 3200,
+   "estimated_input_tokens": 8213,
+   "status": "complete"
+  }
+ },
+ "usage_total": {
+  "requests": 4,
+  "with_usage": 4,
+  "partial_usage": 0,
+  "input_tokens": 6478,
+  "output_tokens": 398,
+  "cached_input_tokens": 3200,
+  "estimated_input_tokens": 8213,
+  "status": "complete"
+ }
+}
